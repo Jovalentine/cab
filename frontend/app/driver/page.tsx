@@ -1161,14 +1161,58 @@ export default function DriverDashboard() {
                 .distanceKm} km
             </p>
 
-            <p>
-              Fare:
-              {" "}
-              ₹{
-                activeRide
-                .estimatedFare
-              }
-            </p>
+            <div className="bg-gray-100 p-4 rounded-xl mt-3">
+
+              <h3 className="font-bold mb-3">
+                💰 Fare Breakdown
+              </h3>
+
+              <p>
+                Vehicle:
+                {" "}
+                {activeRide.vehicleTypeAssigned ?? activeRide.vehicleType}
+              </p>
+
+              <p>
+                Base Fare:
+                ₹{activeRide.baseFare}
+              </p>
+
+              <p>
+                Distance Fare:
+                ₹{activeRide.distanceFare}
+              </p>
+
+              <p>
+                Surge Charge:
+                ₹{activeRide.surgeCharge}
+              </p>
+
+              <p>
+                Waiting Charge:
+                ₹{activeRide.waitCharge ?? 0}
+              </p>
+
+              <hr className="my-2"/>
+
+              <p className="text-lg font-bold">
+                Total:
+                ₹{activeRide.finalFare ?? activeRide.estimatedFare}
+              </p>
+
+              <p className="text-sm text-gray-600">
+                {
+                  activeRide.timeMultiplier === 1
+                    ? "🌅 Morning Pricing"
+                    : activeRide.timeMultiplier === 1.1
+                    ? "☀️ Afternoon Pricing"
+                    : activeRide.timeMultiplier === 1.3
+                    ? "🌆 Evening Peak"
+                    : "🌙 Night Pricing"
+                }
+              </p>
+
+            </div>
 
             <p>
               Status:

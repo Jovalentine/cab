@@ -1612,7 +1612,8 @@ export default function CustomerDashboard() {
               Vehicle:
               {" "}
               <span className="capitalize">
-                {activeRide.vehicleType}
+                {activeRide.vehicleType 
+                      ?? activeRide.vehicleTypeAssigned}
               </span>
             </p>
 
@@ -1622,7 +1623,8 @@ export default function CustomerDashboard() {
                 <p>
                   Vehicle:
                   {" "}
-                  {activeRide.vehicleTypeAssigned}
+                  {activeRide.vehicleTypeAssigned
+                         ?? activeRide.vehicleType}
                 </p>
 
               )

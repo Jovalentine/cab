@@ -334,10 +334,13 @@ def resume_trip(data: dict):
         (wait_end - wait_start).total_seconds()
         / 60
     )
-
+    vehicle = ride.get(
+    "vehicleTypeAssigned"
+     ) or ride["vehicleType"]
+    
     fare = calculate_final_fare(
         ride["distanceKm"],
-        ride["vehicleType"],
+        vehicle,
         minutes
     )
 
